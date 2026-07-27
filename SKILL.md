@@ -91,4 +91,4 @@ Follow `references/output-contract.md`. The report is evidence-first: it names w
 
 - `scripts/validate_rule_tables.py` — validates the rule tables under `references/` (unique IDs, required columns, valid method tokens, non-empty pass criteria). Run after editing any `rules-*.md` file.
 - `scripts/compose_checklist.py` — generates a combined checklist for a given role + artifact type.
-- `scripts/install.sh` — copies this skill to the four configured agent skill directories and verifies identical sha256 across copies. `--dry-run` by default.
+- `scripts/install.sh` — copies this skill to the configured agent skill directories (including `~/.claude/skills`, the one Claude Code itself reads) and verifies identical sha256 across copies. `--dry-run` by default.

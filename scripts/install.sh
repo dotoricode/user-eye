@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy this skill (SKILL.md, agents/, references/, scripts/) to the four
+# Copy this skill (SKILL.md, agents/, references/, scripts/) to the
 # configured agent skill directories and verify identical sha256 across
 # copies. Real file copies, not symlinks — different agents may resolve
 # symlinks or discover skills differently.
@@ -19,6 +19,7 @@ TARGETS=(
   "$HOME/.claude-work/skills/$SKILL_NAME"
   "$HOME/everspin/.codex-local/skills/$SKILL_NAME"
   "$HOME/.agents/skills/$SKILL_NAME"
+  "$HOME/.claude/skills/$SKILL_NAME"
 )
 
 # Files/directories copied into each target. tests/, .venv/, .gitignore,
@@ -50,7 +51,7 @@ sha256_of_dir() {
 }
 
 if [[ "$APPLY" -eq 0 ]]; then
-  echo "[dry-run] would copy the following into 4 target directories:"
+  echo "[dry-run] would copy the following into ${#TARGETS[@]} target directories:"
   for src in "${SOURCES[@]}"; do
     echo "  - $src"
   done
@@ -78,7 +79,7 @@ for target in "${TARGETS[@]}"; do
   done
 done
 
-echo "verifying identical checksums across all 4 copies..."
+echo "verifying identical checksums across all ${#TARGETS[@]} copies..."
 reference_hash="$(sha256_of_dir "${TARGETS[0]}")"
 mismatch=0
 for target in "${TARGETS[@]}"; do
@@ -94,4 +95,4 @@ if [[ "$mismatch" -eq 1 ]]; then
   exit 1
 fi
 
-echo "all 4 copies verified identical (sha256: $reference_hash)"
+echo "all ${#TARGETS[@]} copies verified identical (sha256: $reference_hash)"
