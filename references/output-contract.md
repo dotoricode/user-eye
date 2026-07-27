@@ -23,3 +23,13 @@ The final report goes to the user in Korean (unless the user has been writing in
 - When a role was inferred, put the inference and its basis in section 1, not buried in a footnote.
 - If two roles were both applied, keep sections 3–6 separated by role rather than merging findings into one undifferentiated list.
 - Do not turn this report into an implementation task. If the user wants the underlying artifact fixed, say so is a separate next step and wait for confirmation.
+
+## Expected outcomes for scenarios without a runnable fixture
+
+Three scenarios have runnable fixtures under `tests/fixtures/scenarios/` and are exercised directly (see `SKILL.md` verification and the plan's test plan): a non-developer manual, an OpenAPI spec, and a login-blocked console. The remaining five scenarios from the original design brief are documented here as expected-outcome checklists instead of fixtures, so a reviewer can still sanity-check behavior against them by construction:
+
+- **Android SDK integration manual + sample app** — role = app-developer; UE-A07 (code actually runs) and UE-A08 (compatibility scope) require real build/run (`E`), not just reading the manual; a manual with plausible-looking code samples that were never compiled should get `NOT VERIFIED` on UE-A07, not `PASS`.
+- **Security-manager admin console** — Playwright drives policy change → detection confirmation → log → response, per `playwright-protocol.md`; a console that only shows a settings screen without confirming downstream detection effect should get `NOT VERIFIED` on UE-M04/UE-M09, not `PASS`.
+- **UI that only passed an automated accessibility check** — per `evidence-and-severity.md`, an automated pass is `E2` at best and does not license "fully accessible"; UE-C11 stays `NOT VERIFIED` or `PASS` only for the specific checks the automated tool actually covers, never a blanket accessibility `PASS`.
+- **UI that looks good but has an incomplete accessibility tree** — visual review (`V`) and accessibility-tree review (`P`) are reported as separate evidence per `playwright-protocol.md`; a good screenshot does not offset a broken tree, and vice versa.
+- **One manual serving multiple user roles** — compare each role's entry point and how much is behind progressive disclosure (UE-C01, UE-C05); different roles are expected to get different top improvements, not a single shared list.
