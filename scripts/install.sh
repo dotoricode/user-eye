@@ -45,7 +45,8 @@ done
 
 sha256_of_dir() {
   local dir="$1"
-  find "$dir" -type f -print0 | sort -z | xargs -0 shasum -a 256 | shasum -a 256 | awk '{print $1}'
+  ( cd "$dir" && find . -type f -print0 | sort -z | xargs -0 shasum -a 256 ) \
+    | shasum -a 256 | awk '{print $1}'
 }
 
 if [[ "$APPLY" -eq 0 ]]; then
