@@ -1,0 +1,70 @@
+# Scenario fixture for user-eye: server-developer role.
+#
+# Intentionally incomplete against rules-server-developer.md:
+# - UE-S04 (error model): no error schema, no request ID, no machine-readable code
+# - UE-S05 (timeout/retry/idempotency): no Idempotency-Key, no retry guidance
+# A reviewer applying the server-developer rule set to this spec should mark
+# UE-S04 and UE-S05 as FAIL (or NOT VERIFIED if execution isn't possible),
+# not PASS — even though UE-S01/UE-S02 (happy-path contract) look complete.
+
+openapi: 3.0.3
+info:
+  title: Widget Order API (fixture)
+  version: "1.0.0"
+paths:
+  /orders:
+    post:
+      summary: Create an order
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [widget_id, quantity]
+              properties:
+                widget_id:
+                  type: string
+                quantity:
+                  type: integer
+                  minimum: 1
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id:
+                    type: string
+                  status:
+                    type: string
+        "200":
+          description: Also returns 200 sometimes for the same success case (undocumented why)
+    get:
+      summary: List orders
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: A page of orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orders:
+                    type: array
+                    items:
+                      type: object
+              # No pagination parameters, headers, or limit documented (UE-S06 gap).
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      # No token expiry, rotation, or scope documented (UE-S03 gap).

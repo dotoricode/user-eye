@@ -1,0 +1,4 @@
+interface:
+  display_name: "User Eye"
+  short_description: "Role-based, evidence-graded verification of docs and products"
+  default_prompt: "Use $user-eye to verify this artifact from the right user role's perspective, with evidence-graded PASS/FAIL judgments."
